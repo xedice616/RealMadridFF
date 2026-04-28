@@ -1,0 +1,636 @@
+:root {
+  --ag: #ffffff;
+  --tund-goy: #0b1f3a;
+  --goy-2: #13315f;
+  --qizili: #c5a46d;
+  --qizili-aciq: #ecd7b2;
+  --fon: #f3f5f8;
+  --metn: #102644;
+  --metn-aciq: #5d6c81;
+  --koylge-yumsaq: 0 10px 30px rgba(11, 31, 58, 0.14);
+  --koylge-guclu: 0 20px 45px rgba(11, 31, 58, 0.24);
+  --radius: 20px;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: "Segoe UI", "Inter", Arial, sans-serif;
+  background: linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
+  color: var(--metn);
+  line-height: 1.6;
+  overflow-x: hidden;
+  position: relative;
+}
+
+a {
+  text-decoration: none;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+.konteyner {
+  width: min(1200px, 92%);
+  margin: 0 auto;
+}
+
+
+.fon-pariltisi {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  z-index: -1;
+  opacity: 0.45;
+}
+
+.fon-pariltisi-1 {
+  width: 340px;
+  height: 340px;
+  background: rgba(197, 164, 109, 0.20);
+  top: -90px;
+  left: -70px;
+}
+
+.fon-pariltisi-2 {
+  width: 380px;
+  height: 380px;
+  background: rgba(11, 31, 58, 0.18);
+  right: -120px;
+  top: 240px;
+}
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(11, 31, 58, 0.94);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(197, 164, 109, 0.2);
+}
+
+.navbar-icerik {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  padding: 14px 0;
+}
+
+.logo {
+  color: var(--ag);
+  font-size: 1.1rem;
+  font-weight: 800;
+  letter-spacing: 0.6px;
+}
+
+.nav-linkler {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.nav-linkler a {
+  color: #e6edf8;
+  font-size: 0.95rem;
+  padding: 8px 12px;
+  border-radius: 999px;
+  transition: 0.3s ease;
+}
+
+.nav-linkler a:hover,
+.nav-linkler a.aktiv {
+  color: var(--ag);
+  background: rgba(197, 164, 109, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(197, 164, 109, 0.45);
+}
+
+
+.hero {
+  position: relative;
+  margin: 24px auto 34px;
+  padding: 64px 0;
+  border-radius: 28px;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(11, 31, 58, 0.99), rgba(19, 49, 95, 0.96));
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  box-shadow: var(--koylge-guclu);
+}
+
+.hero-fon-xetti {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 20% 20%, rgba(197, 164, 109, 0.18), transparent 28%),
+    radial-gradient(circle at 80% 30%, rgba(255, 255, 255, 0.08), transparent 22%);
+  pointer-events: none;
+}
+
+.hero-icerik {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.hero-lozet {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+}
+
+.loqo-xarici {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  background: #C5A46D; 
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.loqo-daxili {
+  width: 130px;
+  height: 130px;
+  border-radius: 50%;
+  overflow: hidden; 
+  background: #fff;
+}
+
+.loqo-daxili img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; 
+}
+
+.loqo-daxili span {
+  color: var(--tund-goy);
+  font-weight: 900;
+  font-size: 1.35rem;
+  letter-spacing: 1px;
+}
+
+.hero-etiket {
+  color: #f3dfb8;
+  font-size: 0.84rem;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  border: 1px solid rgba(197, 164, 109, 0.35);
+  border-radius: 999px;
+  padding: 7px 14px;
+}
+
+.hero h1 {
+  color: var(--ag);
+  font-size: clamp(2.1rem, 4vw, 3.5rem);
+  line-height: 1.12;
+  margin-bottom: 14px;
+}
+
+.hero-alt {
+  color: #dfe7f4;
+  max-width: 620px;
+  font-size: 1.02rem;
+}
+
+.hero-duymeler {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 24px;
+}
+
+.duyme {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  transition: 0.3s ease;
+  font-weight: 700;
+  border: none;
+  cursor: pointer;
+}
+
+.duyme-esas {
+  background: linear-gradient(135deg, var(--qizili), #b88f4b);
+  color: var(--tund-goy);
+  box-shadow: 0 10px 25px rgba(197, 164, 109, 0.28);
+}
+
+.duyme-esas:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(197, 164, 109, 0.38);
+}
+
+.duyme-ikinci {
+  color: var(--ag);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+.duyme-ikinci:hover {
+  background: rgba(255, 255, 255, 0.14);
+}
+
+.statistika-grid {
+  display: grid;
+  gap: 16px;
+}
+
+.statistika-kart {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(197, 164, 109, 0.25);
+  border-radius: 18px;
+  padding: 22px 18px;
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+}
+
+.statistika-kart h2 {
+  color: var(--qizili-aciq);
+  font-size: 2rem;
+  margin-bottom: 6px;
+}
+
+.statistika-kart p {
+  color: #e8edf7;
+}
+
+
+.bolme {
+  margin-bottom: 36px;
+}
+
+.bolme-basliq {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.bolme-xett {
+  width: 46px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--qizili), #ead7b7);
+}
+
+.bolme-basliq h2 {
+  font-size: 1.6rem;
+  color: var(--tund-goy);
+}
+
+.premium-panel,
+.info-kart,
+.kart {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(11, 31, 58, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--koylge-yumsaq);
+}
+
+.melumat-karti {
+  padding: 24px;
+}
+
+.melumat-karti p + p {
+  margin-top: 14px;
+}
+
+
+.kart-səbəkəsi {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(220px, 1fr));
+  gap: 20px;
+}
+
+.info-grid-mini {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(180px, 1fr));
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+
+.kart {
+  overflow: hidden;
+  position: relative;
+  transition: transform 0.35s ease, box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.kart::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--qizili), transparent);
+  z-index: 2;
+}
+
+.kart:hover {
+  transform: translateY(-8px);
+  box-shadow: var(--koylge-guclu);
+  border-color: rgba(197, 164, 109, 0.55);
+}
+
+.sekil-qutu {
+  position: relative;
+  overflow: hidden;
+}
+
+.kart img {
+  width: 100%;
+  height: 250px;
+  object-fit: cover;
+  transition: transform 0.5s ease;
+}
+
+.kart:hover img {
+  transform: scale(1.06);
+}
+
+.kart-overlay {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, rgba(11, 31, 58, 0.72), rgba(11, 31, 58, 0.08)),
+    linear-gradient(135deg, rgba(197, 164, 109, 0.18), transparent 55%);
+  transition: opacity 0.35s ease;
+}
+
+.kart:hover .kart-overlay {
+  opacity: 0.88;
+}
+
+.forma-no {
+  position: absolute;
+  right: 12px;
+  bottom: 12px;
+  z-index: 2;
+  background: rgba(11, 31, 58, 0.9);
+  color: var(--ag);
+  border: 1px solid rgba(197, 164, 109, 0.8);
+  border-radius: 999px;
+  font-weight: 700;
+  font-size: 0.84rem;
+  padding: 6px 10px;
+}
+
+.kart-icerik {
+  padding: 16px 16px 18px;
+}
+
+.kart-icerik h3,
+.info-kart h3,
+.stadion-metn h3 {
+  color: var(--tund-goy);
+  margin-bottom: 8px;
+}
+
+.kart-icerik h4 {
+  margin: 12px 0 8px;
+  font-size: 0.98rem;
+  color: var(--tund-goy);
+  border-left: 4px solid var(--qizili);
+  padding-left: 8px;
+}
+
+.kart-icerik p {
+  margin-bottom: 5px;
+  font-size: 0.95rem;
+}
+
+.kart strong,
+.info-kart strong {
+  color: #9f7f46;
+}
+
+.kart ul {
+  list-style: none;
+}
+
+.kart li {
+  position: relative;
+  padding-left: 13px;
+  margin-bottom: 5px;
+  font-size: 0.9rem;
+}
+
+.kart li::before {
+  content: "•";
+  position: absolute;
+  left: 0;
+  color: var(--qizili);
+  font-weight: 700;
+}
+
+.info-kart {
+  padding: 20px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.info-kart:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--koylge-guclu);
+}
+.stadion-blok {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 22px;
+  align-items: stretch;
+}
+
+.stadion-sekil img {
+  width: 100%;
+  height: 100%;
+  min-height: 320px;
+  object-fit: cover;
+  border-radius: var(--radius);
+  box-shadow: var(--koylge-yumsaq);
+  
+}
+
+
+.elaqe-blok {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(11, 31, 58, 0.08);
+  border-radius: var(--radius);
+  box-shadow: var(--koylge-yumsaq);
+  padding: 22px;
+}
+
+.elaqe-formu {
+  margin-top: 6px;
+}
+
+.forma-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(220px, 1fr));
+  gap: 16px;
+}
+
+.forma-qrup {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.forma-qrup label {
+  color: var(--tund-goy);
+  font-weight: 600;
+}
+
+.forma-qrup input,
+.forma-qrup textarea {
+  width: 100%;
+  background: #fbfcfe;
+  color: var(--metn);
+  border: 1px solid rgba(11, 31, 58, 0.12);
+  border-radius: 14px;
+  padding: 14px 16px;
+  outline: none;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background 0.3s ease;
+}
+
+.forma-qrup input:focus,
+.forma-qrup textarea:focus {
+  border-color: rgba(197, 164, 109, 0.9);
+  box-shadow: 0 0 0 4px rgba(197, 164, 109, 0.14);
+  background: var(--ag);
+}
+
+.forma-qrup textarea {
+  resize: vertical;
+  min-height: 150px;
+}
+
+
+.footer {
+  margin-top: 42px;
+  background: var(--tund-goy);
+  color: var(--ag);
+  border-top: 2px solid var(--qizili);
+}
+
+.footer-icerik {
+  padding: 26px 0;
+  text-align: center;
+}
+
+.footer-icerik p:first-child {
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.footer-icerik p:last-child {
+  color: #d7dfeb;
+  font-size: 0.95rem;
+}
+
+
+@media (max-width: 1100px) {
+  .hero-icerik,
+  .stadion-blok,
+  .kart-səbəkəsi {
+    grid-template-columns: repeat(2, minmax(240px, 1fr));
+  }
+
+  .hero-icerik {
+    grid-template-columns: 1fr;
+  }
+
+  .stadion-blok {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 860px) {
+  .navbar-icerik {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .info-grid,
+  .info-grid-mini,
+  .forma-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .hero {
+    padding: 42px 0;
+    border-radius: 20px;
+  }
+
+  .hero-lozet {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kart-səbəkəsi,
+  .nav-linkler {
+    grid-template-columns: 1fr;
+  }
+
+  .kart-səbəkəsi {
+    display: grid;
+    gap: 16px;
+  }
+
+  .nav-linkler {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .kart img {
+    height: 220px;
+  }
+
+  .stadion-sekil img {
+    min-height: 220px;
+  }
+
+  .bolme-basliq h2 {
+    font-size: 1.35rem;
+  }
+
+  .loqo-xarici {
+    width: 74px;
+    height: 74px;
+  }
+
+  .loqo-daxili span {
+    font-size: 1.1rem;
+  }
+}
